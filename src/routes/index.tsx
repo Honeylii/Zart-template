@@ -4,7 +4,9 @@ import { Invoice } from "@/types/invoice";
 import { InvoiceForm } from "@/components/InvoiceForm";
 import { InvoiceTemplate } from "@/components/InvoiceTemplate";
 import { Button } from "@/components/ui/button";
-import { Printer } from "lucide-react";
+import { Printer, FileText } from "lucide-react";
+import { exportInvoiceDocx } from "@/lib/exportDocx";
+
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -66,9 +68,15 @@ function Index() {
               Fill the form, preview live, export as PDF.
             </p>
           </div>
-          <Button onClick={() => window.print()}>
-            <Printer className="size-4 mr-2" /> Download PDF
-          </Button>
+          <div className="flex gap-2">
+            <Button variant="outline" onClick={() => exportInvoiceDocx(invoice)}>
+              <FileText className="size-4 mr-2" /> Download DOCX
+            </Button>
+            <Button onClick={() => window.print()}>
+              <Printer className="size-4 mr-2" /> Download PDF
+            </Button>
+          </div>
+
         </div>
       </header>
 
