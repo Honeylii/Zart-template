@@ -12,7 +12,8 @@ import {
   TextRun,
   WidthType,
 } from "docx";
-import { saveAs } from "file-saver";
+import fileSaver from "file-saver";
+const { saveAs } = fileSaver;
 import { Invoice, fmt, lineTotal } from "@/types/invoice";
 
 const GREEN = "1F5D3A";
