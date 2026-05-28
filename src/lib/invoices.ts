@@ -1,4 +1,5 @@
 import { supabase } from "@/integrations/supabase/client";
+import type { Json } from "@/integrations/supabase/types";
 import { Invoice, lineTotal } from "@/types/invoice";
 
 export type InvoiceRow = {
@@ -26,7 +27,7 @@ export async function saveInvoice(
     invoice_no: invoice.invoiceNo,
     customer_name: invoice.customerName,
     total: totalOf(invoice),
-    data: invoice as unknown as Record<string, unknown>,
+    data: invoice as unknown as Json,
   };
   if (existingId) {
     const { error } = await supabase.from("invoices").update(payload).eq("id", existingId);
