@@ -12,12 +12,13 @@ import {
   TextRun,
   WidthType,
 } from "docx";
-import { saveAs } from "file-saver";
+import fileSaver from "file-saver";
+const { saveAs } = fileSaver;
 import { Invoice, fmt, lineTotal } from "@/types/invoice";
+import { Brand } from "@/lib/brand";
 
-const GREEN = "1F5D3A";
-const MAROON = "6B1F26";
 const LIGHT = "F1F1EE";
+const hex = (c: string) => c.replace("#", "").toUpperCase();
 
 const txt = (text: string, opts: { bold?: boolean; color?: string; size?: number } = {}) =>
   new TextRun({ text, bold: opts.bold, color: opts.color, size: opts.size ?? 20, font: "Calibri" });
