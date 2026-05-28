@@ -14,7 +14,84 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      invoices: {
+        Row: {
+          created_at: string
+          customer_name: string
+          data: Json
+          id: string
+          invoice_no: string
+          total: number
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          customer_name?: string
+          data: Json
+          id?: string
+          invoice_no: string
+          total?: number
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          customer_name?: string
+          data?: Json
+          id?: string
+          invoice_no?: string
+          total?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          accent_color: string
+          account_name: string
+          account_number: string
+          address: string
+          bank_name: string
+          business_name: string
+          created_at: string
+          id: string
+          logo_url: string | null
+          phones: string
+          primary_color: string
+          updated_at: string
+        }
+        Insert: {
+          accent_color?: string
+          account_name?: string
+          account_number?: string
+          address?: string
+          bank_name?: string
+          business_name?: string
+          created_at?: string
+          id: string
+          logo_url?: string | null
+          phones?: string
+          primary_color?: string
+          updated_at?: string
+        }
+        Update: {
+          accent_color?: string
+          account_name?: string
+          account_number?: string
+          address?: string
+          bank_name?: string
+          business_name?: string
+          created_at?: string
+          id?: string
+          logo_url?: string | null
+          phones?: string
+          primary_color?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
