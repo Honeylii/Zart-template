@@ -26,12 +26,20 @@ export type Invoice = {
 
 export const isLumpSum = (q: string) => /lms/i.test(q || "");
 
+export const quantityValue = (q: string) => {
+  const raw = (q || "").trim();
+  if (!raw || isLumpSum(raw)) return 1;
+
+  const match = raw.replace(/,/g, "").match(/-?\d+(?:\.\d+)?/);
+  const parsed = match ? Number(match[0]) : NaN;
+
+  return Number.isFinite(parsed) ? parsed : 1;
+};
+
 export const lineTotal = (it: InvoiceItem) => {
   const price = Number(it.unitPrice) || 0;
   if (isLumpSum(it.quantity)) return price;
-  const q = Number(it.quantity);
-  const qty = Number.isFinite(q) && it.quantity.trim() !== "" ? q : 1;
-  return qty * price;
+  return quantityValue(it.quantity) * price;
 };
 
 export const fmt = (n: number) =>
