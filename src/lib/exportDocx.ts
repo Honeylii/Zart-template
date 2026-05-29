@@ -45,23 +45,23 @@ const thinBorder = (color: string) => ({
   size: 4,
   color,
 });
-const cellBorders = (color: string) => ({
+const cellBorders = (color: string, bottomSize = 4) => ({
   top: thinBorder(color),
-  bottom: thinBorder(color),
+  bottom: { style: BorderStyle.SINGLE, size: bottomSize, color },
   left: thinBorder(color),
   right: thinBorder(color),
 });
 
 const cell = (
   children: Paragraph[],
-  opts: { width?: number; fill?: string; borderColor?: string } = {},
+  opts: { width?: number; fill?: string; borderColor?: string; borderBottomSize?: number } = {},
 ) =>
   new TableCell({
     width: opts.width ? { size: opts.width, type: WidthType.DXA } : undefined,
     shading: opts.fill
       ? { fill: opts.fill, type: ShadingType.CLEAR, color: "auto" }
       : undefined,
-    borders: opts.borderColor ? cellBorders(opts.borderColor) : undefined,
+    borders: opts.borderColor ? cellBorders(opts.borderColor, opts.borderBottomSize) : undefined,
     margins: { top: 80, bottom: 80, left: 120, right: 120 },
     children,
   });
@@ -127,7 +127,12 @@ export async function exportInvoiceDocx(invoice: Invoice, brand: Brand) {
   const metaRow = new TableRow({
     children: [invoice.salesperson, invoice.job, invoice.paymentTerms, invoice.dueDate].map(
       (v) =>
-        cell([para([txt(v)])], { width: 2340, fill: TINT, borderColor: BORDER }),
+        cell([para([txt(v)])], {
+          width: 2340,
+          fill: TINT,
+          borderColor: BORDER,
+          borderBottomSize: 12,
+        }),
     ),
   });
   const metaTable = new Table({
@@ -227,7 +232,35 @@ export async function exportInvoiceDocx(invoice: Invoice, brand: Brand) {
           },
         },
         children: [
-          para([txt(brand.businessName, { bold: true, color: PRIMARY, size: 28 })]),
+          new Table({
+            width: { size: 9360, type: WidthType.DXA },
+            columnWidths: [4680, 4680],
+            borders: {
+              top: { style: BorderStyle.NONE, size: 0, color: "FFFFFF" },
+              bottom: { style: BorderStyle.NONE, size: 0, color: "FFFFFF" },
+              left: { style: BorderStyle.NONE, size: 0, color: "FFFFFF" },
+              right: { style: BorderStyle.NONE, size: 0, color: "FFFFFF" },
+              insideHorizontal: { style: BorderStyle.NONE, size: 0, color: "FFFFFF" },
+              insideVertical: { style: BorderStyle.NONE, size: 0, color: "FFFFFF" },
+            },
+            rows: [
+              new TableRow({
+                children: [
+                  cell([para([txt(brand.businessName, { bold: true, color: PRIMARY, size: 28 })])], {
+                    width: 4680,
+                  }),
+                  cell(
+                    [
+                      para([txt("INVOICE", { bold: true, color: ACCENT, size: 24 })], {
+                        alignment: AlignmentType.RIGHT,
+                      }),
+                    ],
+                    { width: 4680 },
+                  ),
+                ],
+              }),
+            ],
+          }),
           spacer(),
           infoTable,
           spacer(),
@@ -245,6 +278,34 @@ export async function exportInvoiceDocx(invoice: Invoice, brand: Brand) {
           ),
           para([txt("Thank you for your business!", { bold: true, color: PRIMARY })], {
             alignment: AlignmentType.CENTER,
+          }),
+          spacer(),
+          new Table({
+            width: { size: 9360, type: WidthType.DXA },
+            columnWidths: [2808, 6552],
+            borders: {
+              top: { style: BorderStyle.NONE, size: 0, color: "FFFFFF" },
+              bottom: { style: BorderStyle.NONE, size: 0, color: "FFFFFF" },
+              left: { style: BorderStyle.NONE, size: 0, color: "FFFFFF" },
+              right: { style: BorderStyle.NONE, size: 0, color: "FFFFFF" },
+              insideHorizontal: { style: BorderStyle.NONE, size: 0, color: "FFFFFF" },
+              insideVertical: { style: BorderStyle.NONE, size: 0, color: "FFFFFF" },
+            },
+            rows: [
+              new TableRow({
+                children: [
+                  cell([para([txt("")])], { width: 2808 }),
+                  cell(
+                    [
+                      para([txt(`${invoice.address}  |  ${invoice.phones}`, { color: "FFFFFF" })], {
+                        alignment: AlignmentType.RIGHT,
+                      }),
+                    ],
+                    { width: 6552, fill: PRIMARY },
+                  ),
+                ],
+              }),
+            ],
           }),
         ],
       },

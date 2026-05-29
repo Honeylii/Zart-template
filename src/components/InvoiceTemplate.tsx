@@ -17,19 +17,30 @@ export function InvoiceTemplate({ invoice, brand }: { invoice: Invoice; brand: B
       className="relative mx-auto bg-white shadow-sm"
       style={{
         width: "210mm",
-        minHeight: "297mm",
+        height: "297mm",
         padding: "18mm 16mm 22mm",
         fontSize: "11pt",
         color: "#222",
         fontFamily: 'Aptos, "Aptos Display", Calibri, "Segoe UI", sans-serif',
+        boxSizing: "border-box",
+        overflow: "hidden",
+        WebkitPrintColorAdjust: "exact",
+        printColorAdjust: "exact",
       }}
     >
-      <div className="flex items-start justify-between">
+      <div className="flex items-start justify-between gap-8">
         {brand.logoUrl ? (
           <img src={brand.logoUrl} alt={brand.businessName} className="h-16 w-auto object-contain" />
         ) : (
           <div style={{ color: primary }} className="text-xl font-bold">{brand.businessName}</div>
         )}
+
+        <div
+          className="pt-2 text-right text-[17pt] font-semibold tracking-[0.22em]"
+          style={{ color: accent }}
+        >
+          INVOICE
+        </div>
       </div>
 
       <div className="mt-6 h-px w-full" style={{ background: `${primary}55` }} />
@@ -53,7 +64,7 @@ export function InvoiceTemplate({ invoice, brand }: { invoice: Invoice; brand: B
       </div>
       <div
         className="mt-1 grid grid-cols-4"
-        style={{ border: cellBorder, background: tint }}
+        style={{ border: cellBorder, borderBottom: `3px solid ${primary}`, background: tint }}
       >
         <Cell border={border}>{invoice.salesperson}</Cell>
         <Cell border={border}>{invoice.job}</Cell>
@@ -130,6 +141,8 @@ export function InvoiceTemplate({ invoice, brand }: { invoice: Invoice; brand: B
             padding: "10px 24px 10px 32px",
             borderTopLeftRadius: "20px",
             minWidth: "60%",
+            WebkitPrintColorAdjust: "exact",
+            printColorAdjust: "exact",
           }}
         >
           <div className="flex items-center justify-end gap-6">
