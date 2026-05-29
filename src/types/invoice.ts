@@ -24,10 +24,14 @@ export type Invoice = {
   phones: string;
 };
 
+export const isLumpSum = (q: string) => /lms/i.test(q || "");
+
 export const lineTotal = (it: InvoiceItem) => {
+  const price = Number(it.unitPrice) || 0;
+  if (isLumpSum(it.quantity)) return price;
   const q = Number(it.quantity);
   const qty = Number.isFinite(q) && it.quantity.trim() !== "" ? q : 1;
-  return qty * (Number(it.unitPrice) || 0);
+  return qty * price;
 };
 
 export const fmt = (n: number) =>
