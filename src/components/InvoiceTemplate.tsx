@@ -135,24 +135,25 @@ export function InvoiceTemplate({ invoice, brand }: { invoice: Invoice; brand: B
         <div>Thank you for your business!</div>
       </div>
 
-      <div className="absolute left-0 right-0 bottom-0 flex justify-end">
-        <div
-          className="text-[10pt] font-medium"
-          style={{
-            background: primary,
-            color: "#fff",
-            padding: "10px 24px 10px 32px",
-            borderTopLeftRadius: "20px",
-            minWidth: "60%",
-            WebkitPrintColorAdjust: "exact",
-            printColorAdjust: "exact",
-          }}
-        >
-          <div className="flex items-center justify-end gap-6">
-            <span>{invoice.address}</span>
-            <span className="opacity-60">|</span>
-            <span>{invoice.phones}</span>
-          </div>
+      <div
+        className="text-[10pt] font-medium"
+        style={{
+          position: "absolute",
+          right: 0,
+          bottom: 0,
+          background: primary,
+          color: "#fff",
+          padding: "10px 24px 10px 32px",
+          borderTopLeftRadius: "20px",
+          minWidth: "60%",
+          WebkitPrintColorAdjust: "exact",
+          printColorAdjust: "exact",
+        }}
+      >
+        <div className="flex items-center justify-end gap-6">
+          <span>{invoice.address}</span>
+          <span className="opacity-60">|</span>
+          <span>{invoice.phones}</span>
         </div>
       </div>
     </div>
