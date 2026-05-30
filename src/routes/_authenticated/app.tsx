@@ -1,6 +1,5 @@
 import { createFileRoute, useNavigate, useSearch } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { useQuery } from "@tanstack/react-query";
 import { Invoice } from "@/types/invoice";
 import { InvoiceForm } from "@/components/InvoiceForm";
 import { InvoiceTemplate } from "@/components/InvoiceTemplate";
@@ -8,8 +7,7 @@ import { AppNav } from "@/components/AppNav";
 import { Button } from "@/components/ui/button";
 import { Printer, FileText, Save } from "lucide-react";
 import { exportInvoiceDocx } from "@/lib/exportDocx";
-import { useAuth } from "@/hooks/useAuth";
-import { getMyBrand } from "@/lib/profile";
+import { getBrand } from "@/lib/profile";
 import { getInvoice, saveInvoice } from "@/lib/invoices";
 import { DEFAULT_BRAND } from "@/lib/brand";
 import { toast } from "sonner";
@@ -48,20 +46,17 @@ const blankInvoice = (): Invoice => ({
 });
 
 function AppPage() {
-  const { user } = useAuth();
   const navigate = useNavigate();
   const { id } = useSearch({ from: "/_authenticated/app" });
   const [invoice, setInvoice] = useState<Invoice>(blankInvoice);
   const [currentId, setCurrentId] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
+  const [brand, setBrand] = useState(DEFAULT_BRAND);
 
-  const { data: brand } = useQuery({
-    queryKey: ["brand", user?.id],
-    queryFn: () => getMyBrand(user!.id),
-    enabled: !!user,
-  });
+  useEffect(() => {
+    setBrand(getBrand());
+  }, []);
 
-  // Load existing invoice if ?id=
   useEffect(() => {
     if (!id) return;
     getInvoice(id).then((row) => {
@@ -72,9 +67,8 @@ function AppPage() {
     });
   }, [id]);
 
-  // Apply brand bank info to blank invoice
   useEffect(() => {
-    if (!brand || currentId) return;
+    if (currentId) return;
     setInvoice((prev) =>
       prev.invoiceNo || prev.customerName
         ? prev
@@ -89,17 +83,14 @@ function AppPage() {
     );
   }, [brand, currentId]);
 
-  const effectiveBrand = brand ?? DEFAULT_BRAND;
-
   const handleSave = async () => {
-    if (!user) return;
     if (!invoice.invoiceNo.trim()) {
       toast.error("Add an invoice number first");
       return;
     }
     setSaving(true);
     try {
-      const savedId = await saveInvoice(invoice, user.id, currentId);
+      const savedId = await saveInvoice(invoice, null, currentId);
       setCurrentId(savedId);
       navigate({ to: "/app", search: { id: savedId }, replace: true });
       toast.success(currentId ? "Invoice updated" : "Invoice saved");
@@ -127,7 +118,7 @@ function AppPage() {
           <Button variant="outline" onClick={handleSave} disabled={saving}>
             <Save className="size-4 mr-2" /> {currentId ? "Update" : "Save"}
           </Button>
-          <Button variant="outline" onClick={() => exportInvoiceDocx(invoice, effectiveBrand)}>
+          <Button variant="outline" onClick={() => exportInvoiceDocx(invoice, brand)}>
             <FileText className="size-4 mr-2" /> DOCX
           </Button>
           <Button onClick={() => window.print()}>
@@ -142,7 +133,7 @@ function AppPage() {
         </section>
         <section>
           <div className="overflow-auto">
-            <InvoiceTemplate invoice={invoice} brand={effectiveBrand} />
+            <InvoiceTemplate invoice={invoice} brand={brand} />
           </div>
         </section>
       </main>
