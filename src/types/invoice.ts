@@ -26,6 +26,9 @@ export type Invoice = {
 
 export const isLumpSum = (q: string) => /lms/i.test(q || "");
 
+export const isBlankItem = (it: InvoiceItem) =>
+  !(it.description || "").trim() && !(it.quantity || "").trim() && !Number(it.unitPrice);
+
 export const quantityValue = (q: string) => {
   const raw = (q || "").trim();
   if (!raw || isLumpSum(raw)) return 1;
@@ -37,6 +40,7 @@ export const quantityValue = (q: string) => {
 };
 
 export const lineTotal = (it: InvoiceItem) => {
+  if (isBlankItem(it)) return 0;
   const price = Number(it.unitPrice) || 0;
   if (isLumpSum(it.quantity)) return price;
   return quantityValue(it.quantity) * price;
