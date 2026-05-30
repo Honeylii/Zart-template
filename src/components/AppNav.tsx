@@ -1,14 +1,6 @@
-import { Link, useRouter } from "@tanstack/react-router";
-import { Button } from "@/components/ui/button";
-import { supabase } from "@/integrations/supabase/client";
-import { LogOut } from "lucide-react";
+import { Link } from "@tanstack/react-router";
 
 export function AppNav() {
-  const router = useRouter();
-  const signOut = async () => {
-    await supabase.auth.signOut();
-    router.navigate({ to: "/login" });
-  };
   return (
     <header className="no-print sticky top-0 z-10 border-b bg-card/80 backdrop-blur">
       <div className="mx-auto flex max-w-[1600px] items-center justify-between px-6 py-3">
@@ -40,9 +32,6 @@ export function AppNav() {
             </Link>
           </nav>
         </div>
-        <Button variant="ghost" size="sm" onClick={signOut}>
-          <LogOut className="size-4 mr-2" /> Sign out
-        </Button>
       </div>
     </header>
   );

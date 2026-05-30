@@ -1,5 +1,5 @@
 import { Brand } from "@/lib/brand";
-import { Invoice, fmt, lineTotal, isLumpSum } from "@/types/invoice";
+import { Invoice, fmt, lineTotal, isLumpSum, isBlankItem } from "@/types/invoice";
 
 export function InvoiceTemplate({ invoice, brand }: { invoice: Invoice; brand: Brand }) {
   const subtotal = invoice.items.reduce((s, i) => s + lineTotal(i), 0);
@@ -85,19 +85,22 @@ export function InvoiceTemplate({ invoice, brand }: { invoice: Invoice; brand: B
           </tr>
         </thead>
         <tbody>
-          {invoice.items.map((it, i) => (
-            <tr key={it.id} className="align-top">
-              <Td border={border} className="text-center" style={{ color: primary }}>
-                {String(i + 1).padStart(2, "0")}
-              </Td>
-              <Td border={border} className="break-words">{it.description}</Td>
-              <Td border={border} className="text-center">
-                {isLumpSum(it.quantity) ? "LMS" : it.quantity}
-              </Td>
-              <Td border={border} className="text-right">{fmt(it.unitPrice)}</Td>
-              <Td border={border} className="text-right">{fmt(lineTotal(it))}</Td>
-            </tr>
-          ))}
+          {invoice.items.map((it, i) => {
+            const blank = isBlankItem(it);
+            return (
+              <tr key={it.id} className="align-top">
+                <Td border={border} className="text-center" style={{ color: primary }}>
+                  {blank ? "" : String(i + 1).padStart(2, "0")}
+                </Td>
+                <Td border={border} className="break-words">{it.description}</Td>
+                <Td border={border} className="text-center">
+                  {blank ? "" : isLumpSum(it.quantity) ? "LMS" : it.quantity}
+                </Td>
+                <Td border={border} className="text-right">{blank ? "" : fmt(it.unitPrice)}</Td>
+                <Td border={border} className="text-right">{blank ? "" : fmt(lineTotal(it))}</Td>
+              </tr>
+            );
+          })}
           <tr>
             <Td border={border} colSpan={3} />
             <Td border={border} className="text-right font-semibold" style={{ color: accent, background: tint }}>
