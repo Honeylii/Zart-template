@@ -9,8 +9,8 @@ import { getBrand, saveBrand, uploadLogo } from "@/lib/profile";
 import { Brand, DEFAULT_BRAND } from "@/lib/brand";
 import { toast } from "sonner";
 
-export const Route = createFileRoute("/_authenticated/settings")({
-  head: () => ({ meta: [{ title: "Branding — Zart Invoices" }] }),
+export const Route = createFileRoute("/settings")({
+
   component: SettingsPage,
 });
 

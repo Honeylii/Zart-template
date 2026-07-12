@@ -12,8 +12,7 @@ import { getInvoice, saveInvoice } from "@/lib/invoices";
 import { DEFAULT_BRAND } from "@/lib/brand";
 import { toast } from "sonner";
 
-export const Route = createFileRoute("/_authenticated/app")({
-  head: () => ({ meta: [{ title: "New invoice — Zart Invoices" }] }),
+export const Route = createFileRoute("/app")({
   validateSearch: (s: Record<string, unknown>) => ({ id: (s.id as string) || undefined }),
   component: AppPage,
 });
@@ -47,13 +46,14 @@ const blankInvoice = (): Invoice => ({
 
 function AppPage() {
   const navigate = useNavigate();
-  const { id } = useSearch({ from: "/_authenticated/app" });
+  const { id } = useSearch({ from: "/app" });
   const [invoice, setInvoice] = useState<Invoice>(blankInvoice);
   const [currentId, setCurrentId] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const [brand, setBrand] = useState(DEFAULT_BRAND);
 
   useEffect(() => {
+    document.title = "New invoice — Zart Invoices";
     setBrand(getBrand());
   }, []);
 
@@ -104,7 +104,6 @@ function AppPage() {
   return (
     <div className="min-h-screen bg-background">
       <AppNav />
-
       <div className="no-print mx-auto max-w-[1600px] px-6 pt-4 flex items-center justify-between">
         <div>
           <h1 className="text-base font-semibold">
@@ -126,7 +125,6 @@ function AppPage() {
           </Button>
         </div>
       </div>
-
       <main className="mx-auto grid max-w-[1600px] grid-cols-1 gap-6 px-6 py-6 lg:grid-cols-[minmax(380px,520px)_1fr]">
         <section className="no-print">
           <InvoiceForm invoice={invoice} onChange={setInvoice} />

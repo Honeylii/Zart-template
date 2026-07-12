@@ -1,5 +1,5 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { AppNav } from "@/components/AppNav";
 import { Input } from "@/components/ui/input";
@@ -19,8 +19,7 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 
-export const Route = createFileRoute("/_authenticated/history")({
-  head: () => ({ meta: [{ title: "Invoice history — Zart Invoices" }] }),
+export const Route = createFileRoute("/history")({
   component: HistoryPage,
 });
 
@@ -28,6 +27,10 @@ function HistoryPage() {
   const navigate = useNavigate();
   const qc = useQueryClient();
   const [search, setSearch] = useState("");
+
+  useEffect(() => {
+    document.title = "Invoice history — Zart Invoices";
+  }, []);
 
   const { data, isLoading } = useQuery({
     queryKey: ["invoices", search],
