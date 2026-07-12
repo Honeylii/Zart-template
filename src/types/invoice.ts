@@ -22,6 +22,7 @@ export type Invoice = {
   bankName: string;
   address: string;
   phones: string;
+  leads: string;
 };
 
 export const isLumpSum = (q: string) => /lms/i.test(q || "");

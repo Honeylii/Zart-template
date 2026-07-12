@@ -10,8 +10,7 @@ type Props = {
 };
 
 export function InvoiceForm({ invoice, onChange }: Props) {
-  const set = <K extends keyof Invoice>(k: K, v: Invoice[K]) =>
-    onChange({ ...invoice, [k]: v });
+  const set = <K extends keyof Invoice>(k: K, v: Invoice[K]) => onChange({ ...invoice, [k]: v });
 
   const setItem = (id: string, patch: Partial<InvoiceItem>) =>
     onChange({
@@ -39,16 +38,10 @@ export function InvoiceForm({ invoice, onChange }: Props) {
             <Input value={invoice.date} onChange={(e) => set("date", e.target.value)} />
           </Field>
           <Field label="Invoice #">
-            <Input
-              value={invoice.invoiceNo}
-              onChange={(e) => set("invoiceNo", e.target.value)}
-            />
+            <Input value={invoice.invoiceNo} onChange={(e) => set("invoiceNo", e.target.value)} />
           </Field>
           <Field label="Customer ID">
-            <Input
-              value={invoice.customerId}
-              onChange={(e) => set("customerId", e.target.value)}
-            />
+            <Input value={invoice.customerId} onChange={(e) => set("customerId", e.target.value)} />
           </Field>
           <Field label="Customer name">
             <Input
@@ -72,10 +65,7 @@ export function InvoiceForm({ invoice, onChange }: Props) {
             />
           </Field>
           <Field label="Due date">
-            <Input
-              value={invoice.dueDate}
-              onChange={(e) => set("dueDate", e.target.value)}
-            />
+            <Input value={invoice.dueDate} onChange={(e) => set("dueDate", e.target.value)} />
           </Field>
           <Field label="Description header (e.g. AC WORKS)">
             <Input
@@ -87,12 +77,17 @@ export function InvoiceForm({ invoice, onChange }: Props) {
             <Input
               type="number"
               value={invoice.serviceFeePercent}
-              onChange={(e) =>
-                set("serviceFeePercent", Number(e.target.value) || 0)
-              }
+              onChange={(e) => set("serviceFeePercent", Number(e.target.value) || 0)}
             />
           </Field>
         </Grid>
+        <Field label="Leads (days/weeks)">
+          <Input
+            type="String"
+            value={invoice.leads}
+            onChange={(e) => set("leads", e.target.value)}
+          />
+        </Field>
       </Section>
 
       <Section
@@ -126,9 +121,7 @@ export function InvoiceForm({ invoice, onChange }: Props) {
                 type="number"
                 placeholder="Unit price"
                 value={it.unitPrice}
-                onChange={(e) =>
-                  setItem(it.id, { unitPrice: Number(e.target.value) || 0 })
-                }
+                onChange={(e) => setItem(it.id, { unitPrice: Number(e.target.value) || 0 })}
               />
               <Button
                 variant="ghost"
@@ -158,22 +151,13 @@ export function InvoiceForm({ invoice, onChange }: Props) {
             />
           </Field>
           <Field label="Bank name">
-            <Input
-              value={invoice.bankName}
-              onChange={(e) => set("bankName", e.target.value)}
-            />
+            <Input value={invoice.bankName} onChange={(e) => set("bankName", e.target.value)} />
           </Field>
           <Field label="Address">
-            <Input
-              value={invoice.address}
-              onChange={(e) => set("address", e.target.value)}
-            />
+            <Input value={invoice.address} onChange={(e) => set("address", e.target.value)} />
           </Field>
           <Field label="Phones">
-            <Input
-              value={invoice.phones}
-              onChange={(e) => set("phones", e.target.value)}
-            />
+            <Input value={invoice.phones} onChange={(e) => set("phones", e.target.value)} />
           </Field>
         </Grid>
       </Section>
@@ -193,9 +177,7 @@ function Section({
   return (
     <div className="rounded-lg border bg-card p-4">
       <div className="mb-3 flex items-center justify-between">
-        <h3 className="text-sm font-semibold tracking-wide text-accent uppercase">
-          {title}
-        </h3>
+        <h3 className="text-sm font-semibold tracking-wide text-accent uppercase">{title}</h3>
         {action}
       </div>
       {children}

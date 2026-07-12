@@ -9,7 +9,7 @@ import { Printer, FileText, Save } from "lucide-react";
 import { exportInvoiceDocx } from "@/lib/exportDocx";
 import { getBrand } from "@/lib/profile";
 import { getInvoice, saveInvoice } from "@/lib/invoices";
-import { DEFAULT_BRAND } from "@/lib/brand";
+import { DEFAULT_BRAND, invoiceColors } from "@/lib/brand";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/app")({
@@ -34,14 +34,13 @@ const blankInvoice = (): Invoice => ({
   dueDate: today(),
   descriptionHeader: "AC WORKS",
   serviceFeePercent: 10,
-  items: [
-    { id: crypto.randomUUID(), description: "", quantity: "1", unitPrice: 0 },
-  ],
+  items: [{ id: crypto.randomUUID(), description: "", quantity: "1", unitPrice: 0 }],
   accountName: DEFAULT_BRAND.accountName,
   accountNumber: DEFAULT_BRAND.accountNumber,
   bankName: DEFAULT_BRAND.bankName,
   address: DEFAULT_BRAND.address,
   phones: DEFAULT_BRAND.phones,
+  leads: "",
 });
 
 function AppPage() {
@@ -117,7 +116,7 @@ function AppPage() {
           <Button variant="outline" onClick={handleSave} disabled={saving}>
             <Save className="size-4 mr-2" /> {currentId ? "Update" : "Save"}
           </Button>
-          <Button variant="outline" onClick={() => exportInvoiceDocx(invoice, brand)}>
+          <Button variant="outline" onClick={() => exportInvoiceDocx(invoice, brand, invoiceColors)}>
             <FileText className="size-4 mr-2" /> DOCX
           </Button>
           <Button onClick={() => window.print()}>
@@ -131,7 +130,7 @@ function AppPage() {
         </section>
         <section>
           <div className="overflow-auto">
-            <InvoiceTemplate invoice={invoice} brand={brand} />
+            <InvoiceTemplate invoice={invoice} brand={brand} invoiceColors={invoiceColors} />
           </div>
         </section>
       </main>
